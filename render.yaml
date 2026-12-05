@@ -51,7 +51,7 @@ services:
       - key: RATE_LIMIT_WINDOW_SEC
         value: "60"
       - key: TRUST_PROXY_HEADERS
-        value: "false"
+        value: "true"
       - key: BACKUP_DIR
         value: backups
       - key: BACKUP_RETENTION_COUNT

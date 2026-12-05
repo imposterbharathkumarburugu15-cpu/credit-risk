@@ -432,8 +432,8 @@ def _parse_costs(cost_fn: float, cost_fp: float, cost_tp: float, cost_tn: float)
 
 @router.get("/models/comparison")
 def models_comparison(
-    cost_fn: float = Query(5.0, ge=0),
-    cost_fp: float = Query(1.0, ge=0),
+    cost_fn: float = Query(config.DEFAULT_FN_COST, ge=0),
+    cost_fp: float = Query(config.DEFAULT_FP_COST, ge=0),
     cost_tp: float = Query(0.0, ge=0),
     cost_tn: float = Query(0.0, ge=0),
 ):
@@ -443,8 +443,8 @@ def models_comparison(
 
 @router.get("/cost-curves")
 def cost_curves(
-    cost_fn: float = Query(5.0, ge=0),
-    cost_fp: float = Query(1.0, ge=0),
+    cost_fn: float = Query(config.DEFAULT_FN_COST, ge=0),
+    cost_fp: float = Query(config.DEFAULT_FP_COST, ge=0),
     cost_tp: float = Query(0.0, ge=0),
     cost_tn: float = Query(0.0, ge=0),
 ):
@@ -518,14 +518,28 @@ def _extract_income_debt(text: str):
     import re
     income = None
     debt = None
-    m_inc = re.search(
-        r"(?:monthly\s*income|salary|net\s*pay|income)(?!\s*tax)\s*[:=\-]?\s*(?:rs\.?|inr|₹)?\s*(\d[\d,]*(?:\.\d+)?)",
+
+    # Prefer explicit monthly income/salary first so annual/CTC figures aren't misread as monthly.
+    m_monthly = re.search(
+        r"(?:monthly\s*(?:gross\s+|net\s+)?(?:income|salary|pay)|net\s*pay)(?!\s*tax)\s*[:=\-]?\s*(?:rs\.?|inr|₹|\$)?\s*(\d[\d,]*(?:\.\d+)?)",
         text, re.I,
     )
-    if m_inc:
-        income = float(m_inc.group(1).replace(",", ""))
+    if m_monthly:
+        income = float(m_monthly.group(1).replace(",", ""))
+    else:
+        m_inc = re.search(
+            r"((?:(?:annual|yearly|gross|net)\s+)*(?:income|salary|ctc)(?:\s*(?:per\s*annum|p\.?a\.?))?)(?!\s*tax)\s*[:=\-]?\s*(?:rs\.?|inr|₹|\$)?\s*(\d[\d,]*(?:\.\d+)?)",
+            text, re.I,
+        )
+        if m_inc:
+            label = m_inc.group(1).lower()
+            val = float(m_inc.group(2).replace(",", ""))
+            if any(k in label for k in ("annual", "yearly", "per annum", "p.a", "ctc")):
+                val = round(val / 12.0, 2)
+            income = val
+
     m_debt = re.search(
-        r"(?:existing\s*(?:monthly\s*)?(?:em[il1]|debt)|em[il1]|debt|loan(?!\s*(?:account|id|no|number))|obligation)\s*[:=\-]?\s*(?:rs\.?|inr|₹)?\s*(\d[\d,]*(?:\.\d+)?)",
+        r"(?:existing\s*(?:monthly\s*)?(?:em[il1]|debt)|em[il1]|debt|loan(?!\s*(?:account|id|no|number))|obligation)\s*[:=\-]?\s*(?:rs\.?|inr|₹|\$)?\s*(\d[\d,]*(?:\.\d+)?)",
         text, re.I,
     )
     if m_debt:
@@ -631,14 +645,12 @@ def ntc_assess(req: NTCAssessRequest):
     debt = req.existing_monthly_debt
     text = req.extracted_text or ""
 
-    if text and income is None:
-        m_inc = re.search(r"(?:monthly\s*income|salary|net\s*pay|income)(?!\s*tax)\s*[:=\-]?\s*(?:rs\.?|inr|₹)?\s*(\d[\d,]*(?:\.\d+)?)", text, re.I)
-        if m_inc:
-            income = float(m_inc.group(1).replace(",", ""))
-    if text and debt is None:
-        m_debt = re.search(r"(?:existing\s*(?:monthly\s*)?(?:emi|debt)|emi|debt|loan(?!\s*(?:account|id|no|number))|obligation)\s*[:=\-]?\s*(?:rs\.?|inr|₹)?\s*(\d[\d,]*(?:\.\d+)?)", text, re.I)
-        if m_debt:
-            debt = float(m_debt.group(1).replace(",", ""))
+    if text and (income is None or debt is None):
+        ext_inc, ext_debt = _extract_income_debt(text)
+        if income is None:
+            income = ext_inc
+        if debt is None:
+            debt = ext_debt
 
     if income is None or income <= 0:
         raise HTTPException(status_code=400, detail="Monthly income was not entered (or could not be extracted).")
@@ -689,8 +701,9 @@ def ntc_assess(req: NTCAssessRequest):
         "disposable_income": round(disposable, 2),
         "dti_pct": round(dti * 100, 1),
         "default_probability": round(default_prob, 4),
-        "ntc_model_used": ntc_meta.get("model_name", "ntc_random_forest_v1.0") if ntc_model is not None else "heuristic_fallback",
+        "ntc_model_used": ntc_meta.get("model_name", "ntc_random_forest_synthetic_demo_v1.0") if ntc_model is not None else "heuristic_fallback",
         "ntc_model_roc_auc": ntc_meta.get("roc_auc"),
+        "ntc_is_synthetic_demo": bool(ntc_meta.get("is_synthetic_demo", True)),
         "risk_classification": risk,
         "starter_credit_limit": starter_limit,
         "recommended_action": action,

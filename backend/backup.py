@@ -57,6 +57,21 @@ def create_backup(
     sha_path = Path(f"{gz_path}.sha256")
 
     snapshot = database.export_all_tables_snapshot()
+    sensitive_user_fields = {
+        "password_hash",
+        "password",
+        "secret",
+        "token",
+        "api_key",
+        "reset_token",
+        "verification_token",
+    }
+    if isinstance(snapshot.get("users"), list):
+        snapshot["users"] = [
+            {k: v for k, v in row.items() if k.lower() not in sensitive_user_fields}
+            for row in snapshot["users"]
+            if isinstance(row, dict)
+        ]
     source = "mysql" if database.get_db() is not None else "memory"
 
     payload = {
@@ -179,6 +194,20 @@ def restore_backup(
     tables = payload.get("tables")
     if not isinstance(tables, dict):
         raise ValueError("Backup payload missing 'tables' dictionary.")
+
+    # Backup snapshots strip password_hash; rehydrate from existing DB user or empty string
+    # so database.restore_tables_snapshot() can restore non-secret user metadata safely.
+    if isinstance(tables.get("users"), list):
+        rehydrated_users = []
+        for row in tables["users"]:
+            if not isinstance(row, dict):
+                continue
+            item = dict(row)
+            if "password_hash" not in item:
+                existing = database.get_user_by_email(item.get("email", "")) if item.get("email") else None
+                item["password_hash"] = existing.get("password_hash", "") if isinstance(existing, dict) else ""
+            rehydrated_users.append(item)
+        tables["users"] = rehydrated_users
 
     counts = database.restore_tables_snapshot(tables)
     return {

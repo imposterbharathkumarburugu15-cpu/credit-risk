@@ -1,5 +1,6 @@
 {
-  "model_name": "ntc_random_forest_v1.0",
+  "model_name": "ntc_random_forest_synthetic_demo_v1.0",
+  "is_synthetic_demo": true,
   "features": [
     "age",
     "employment_code",

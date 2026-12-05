@@ -653,21 +653,22 @@ def submit_application(
             user_id = db_user.get("user_id")
     app_id = f"APP-{secrets.token_hex(4).upper()}"
 
-    risk_classification = "LOW"
+    risk_classification = "PENDING_REVIEW"
     flagged = False
     default_probability = None
+    initial_status = "PENDING_REVIEW"
 
     if req.customer_features and is_model_available():
         try:
             pred_res = prediction.predict_probability(req.customer_features, model_name=config.PRIMARY_MODEL_NAME)
             default_probability = pred_res["default_probability"]
-            dec_res = decision.make_decision(default_probability, threshold=req.threshold)
+            # Never trust client-supplied threshold on customer application submission.
+            dec_res = decision.make_decision(default_probability, threshold=config.DEFAULT_THRESHOLD)
             risk_classification = dec_res["risk_classification"]
             flagged = dec_res["flagged"]
+            initial_status = "UNDER_REVIEW" if (flagged or risk_classification == "HIGH") else "SUBMITTED"
         except (ValueError, KeyError, TypeError) as exc:
             raise HTTPException(status_code=400, detail=str(exc))
-
-    initial_status = "UNDER_REVIEW" if (flagged or risk_classification == "HIGH") else "SUBMITTED"
 
     app_doc = {
         "application_id": app_id,

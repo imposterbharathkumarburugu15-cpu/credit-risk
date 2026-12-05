@@ -110,7 +110,8 @@ def train_ntc_model() -> dict:
     ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
     joblib.dump(clf, ARTIFACT_DIR / "ntc_model.joblib")
     meta = {
-        "model_name": "ntc_random_forest_v1.0",
+        "model_name": "ntc_random_forest_synthetic_demo_v1.0",
+        "is_synthetic_demo": True,
         "features": NTC_FEATURES,
         "dataset_rows": len(df),
         "default_rate": round(float(y.mean()), 4),
@@ -118,7 +119,7 @@ def train_ntc_model() -> dict:
         "pr_auc": pr_auc,
     }
     (ARTIFACT_DIR / "ntc_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"Trained NTC XGBoost model -> ROC-AUC={roc_auc}, PR-AUC={pr_auc}, rows={len(df)}")
+    print(f"Trained NTC Random Forest (synthetic demo) model -> ROC-AUC={roc_auc}, PR-AUC={pr_auc}, rows={len(df)}")
     return meta
 
 

@@ -836,7 +836,7 @@ async function loadReports() {
     const rows = comp.models || [];
     const lowest = rows.length ? Math.min(...rows.map((r) => r.at_best.total_cost)) : 0;
     document.getElementById("compare-table").innerHTML =
-      `<thead><tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>Threshold</th><th>Recall</th><th>Precision</th><th>Cost @ Best</th><th>Saving</th></tr></thead><tbody>` +
+      `<thead><tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>Threshold</th><th>Recall</th><th>Precision</th><th>Cost @ Best (Units)</th><th>Saving</th></tr></thead><tbody>` +
       (rows.map((r) => `
         <tr class="${r.at_best.total_cost === lowest ? "selected-row" : ""}">
           <td><strong>${esc(r.label)}</strong></td>
@@ -852,13 +852,13 @@ async function loadReports() {
 
     if (comp.baselines) {
       document.getElementById("baselines").textContent =
-        `Test set (${Number(comp.test_size || 0).toLocaleString()} rows) baselines: Approve everyone cost = ${Math.round(comp.baselines.approve_everyone).toLocaleString()}, Flag everyone cost = ${Math.round(comp.baselines.flag_everyone).toLocaleString()}.`;
+        `Test set (${Number(comp.test_size || 0).toLocaleString()} rows) baselines (weighted cost units): Approve everyone = ${Math.round(comp.baselines.approve_everyone).toLocaleString()} units, Flag everyone = ${Math.round(comp.baselines.flag_everyone).toLocaleString()} units.`;
     }
 
     const xgb = rows.find((r) => r.name === "xgboost") || rows[0];
     if (xgb) {
       document.getElementById("dash-threshold").textContent = xgb.best_threshold.toFixed(2);
-      document.getElementById("dash-saving").textContent = `ROC-AUC ${xgb.roc_auc.toFixed(3)} · ${xgb.saving_pct}% cost saving`;
+      document.getElementById("dash-saving").textContent = `ROC-AUC ${xgb.roc_auc.toFixed(3)} · ${xgb.saving_pct}% weighted cost saving`;
     }
 
     if (state.charts.cost) state.charts.cost.destroy();
@@ -874,7 +874,14 @@ async function loadReports() {
           pointRadius: 0,
         })),
       },
-      options: { maintainAspectRatio: false, plugins: { legend: { labels: { color: "#cbd5e1" } } } },
+      options: {
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: "#cbd5e1" } } },
+        scales: {
+          x: { title: { display: true, text: "Decision Threshold", color: "#94a3b8" } },
+          y: { title: { display: true, text: "Total Cost (Weighted Units)", color: "#94a3b8" } },
+        },
+      },
     });
 
     if (state.charts.pr) state.charts.pr.destroy();

@@ -1,7 +1,7 @@
 customer_name,email,LIMIT_BAL,AGE,MARRIAGE,SEX,utilization_latest,utilization_mean_6m,recent_late_month_count_3m,severe_late_month_count_6m,payment_active_months_6m,consecutive_recent_late_months
-Bannu Reddy,bannu1234r@gmail.com,20000,25,2,1,0.97,0.93,3,5,1,3
-Mani Vardhan,manivardhan810@gmail.com,30000,27,2,1,0.96,0.92,3,5,1,3
-Bharath Kumar,imposterbharathkumarburugu15@gmail.com,25000,26,1,1,0.96,0.91,3,6,1,3
+Bannu Reddy,demo.user1@example.com,20000,25,2,1,0.97,0.93,3,5,1,3
+Mani Vardhan,demo.user2@example.com,30000,27,2,1,0.96,0.92,3,5,1,3
+Bharath Kumar,demo.user3@example.com,25000,26,1,1,0.96,0.91,3,6,1,3
 Ananya Sharma,ananya.sharma@example.com,500000,34,2,2,0.02,0.02,0,0,6,0
 Vikram Nair,vikram.nair@example.com,400000,38,1,1,0.04,0.04,0,0,6,0
 Priya Menon,priya.menon@example.com,350000,32,2,2,0.02,0.02,0,0,6,0

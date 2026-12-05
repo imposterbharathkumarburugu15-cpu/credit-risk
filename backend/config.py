@@ -55,8 +55,8 @@ MYSQL_SSL = os.getenv("MYSQL_SSL", "false").strip().lower() in ("1", "true", "ye
 KAGGLE_HANDLE = "manivardhangundoju/credit-default-risk-prediction-model-xgboost/scikitLearn/default/1"
 KAGGLE_MODEL_FILE = "xgboost.json"
 
-# Risk & Decision Thresholds
-DEFAULT_THRESHOLD = float(os.getenv("DEFAULT_THRESHOLD", "0.35"))
+# Risk & Decision Thresholds (aligned with 1:10 FP:FN cost ratio; validation optimum = 0.08)
+DEFAULT_THRESHOLD = float(os.getenv("DEFAULT_THRESHOLD", "0.08"))
 
 # Cost Matrix Assumptions (in USD)
 DEFAULT_FP_COST = float(os.getenv("FP_COST", "500.0"))
@@ -65,7 +65,7 @@ DEFAULT_TP_COST = float(os.getenv("TP_COST", "0.0"))
 DEFAULT_TN_COST = float(os.getenv("TN_COST", "0.0"))
 
 # Model Version
-MODEL_VERSION = "kaggle_xgboost_v1.0"
+MODEL_VERSION = "local_xgboost_v1.0"
 PRIMARY_MODEL_NAME = "xgboost"
 
 # Email / SMTP Configuration (never hardcode credentials)

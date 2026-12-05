@@ -187,7 +187,7 @@
         <ul>
           <li><strong>Credential &amp; Token Protection:</strong> Passwords are stored using PBKDF2-HMAC-SHA256 hashing; verification and password-reset tokens are stored exclusively as SHA-256 hashes; active sessions use signed Bearer tokens supporting immediate revocation on logout.</li>
           <li><strong>Row-Level Access Controls:</strong> Customer accounts can view only their own submitted applications, whereas authorized employee sessions are authenticated server-side for portfolio review.</li>
-          <li><strong>Backups &amp; Retention:</strong> Encrypted/compressed database snapshots retain operational records according to configured retention limits and are purged when superseded.</li>
+          <li><strong>Backups &amp; Retention:</strong> Database backups are stored as gzip-compressed JSON snapshots with SHA-256 integrity checksums (excluding sensitive password hashes) according to configured retention limits and are purged when superseded. Note that local filesystem snapshots on ephemeral free-tier hosting reset on redeploy unless offloaded to persistent storage.</li>
         </ul>
       </section>
 

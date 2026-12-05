@@ -1,11 +1,15 @@
 """Security utilities: sliding-window rate limiting and MySQL RLS views."""
+import base64
 from collections import deque
+import hashlib
+import hmac
+import json
 import logging
 import math
 import os
 import threading
 import time
-from typing import Any, Deque, Dict, Tuple
+from typing import Any, Deque, Dict, Optional, Tuple
 
 from fastapi import HTTPException, Request
 
@@ -129,8 +133,37 @@ def rate_limit_auth(request: Request) -> None:
         )
 
 
+def _extract_rate_limit_user_key(request: Request) -> Optional[str]:
+    """Return 'user:<sub_or_id>' when a valid Bearer token is present, else None."""
+    auth_header = request.headers.get("authorization", "")
+    if not auth_header.lower().startswith("bearer "):
+        return None
+    token = auth_header.split(" ", 1)[1].strip()
+    if "." not in token:
+        return None
+    raw, sig = token.split(".", 1)
+    expected_sig = hmac.new(
+        config.AUTH_SECRET.encode("utf-8"), raw.encode("ascii"), hashlib.sha256
+    ).hexdigest()
+    if not hmac.compare_digest(sig, expected_sig):
+        return None
+    try:
+        payload = json.loads(base64.urlsafe_b64decode(raw.encode("ascii")).decode("utf-8"))
+    except Exception:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    exp = payload.get("exp")
+    if exp is not None and int(exp) < int(time.time()):
+        return None
+    ident = payload.get("sub") or payload.get("user_id")
+    if not ident:
+        return None
+    return f"user:{str(ident).strip().lower()}"
+
+
 def rate_limit_api(request: Request) -> None:
-    """Apply general per-IP sliding-window limit to /api/* requests."""
+    """Apply general sliding-window limit to /api/* requests (per-user when authenticated, else per-IP)."""
     if not _is_rate_limit_enabled():
         limit = _get_api_max()
         request.state.rate_limit_limit = limit
@@ -138,8 +171,8 @@ def rate_limit_api(request: Request) -> None:
         return
     limit = _get_api_max()
     window = _get_window_sec()
-    ip = get_client_ip(request)
-    allowed, remaining, retry_after = api_rate_limiter.check(ip, limit, window)
+    bucket_key = _extract_rate_limit_user_key(request) or get_client_ip(request)
+    allowed, remaining, retry_after = api_rate_limiter.check(bucket_key, limit, window)
     request.state.rate_limit_limit = limit
     request.state.rate_limit_remaining = remaining if allowed else 0
     if not allowed:

@@ -1181,7 +1181,9 @@ async function init() {
         document.getElementById("ntc-res-disp").textContent = fmtINR(res.disposable_income);
         document.getElementById("ntc-res-limit").textContent = fmtINR(res.starter_credit_limit);
         document.getElementById("ntc-res-risk").innerHTML = `<span class="pill ${riskPillClass(res.risk_classification)}">${esc(res.risk_classification)}</span>`;
-        const modelTag = res.ntc_model_used ? ` [${res.ntc_model_used}${res.ntc_model_roc_auc ? `, AUC ${res.ntc_model_roc_auc}` : ""}]` : "";
+        const modelTag = res.ntc_model_used
+          ? ` [Synthetic Demo Model: ${res.ntc_model_used}${res.ntc_model_roc_auc ? `, AUC ${res.ntc_model_roc_auc}` : ""} — for demonstration only, not trained on live bureau data]`
+          : " [Synthetic Demo Random Forest — for demonstration only, not trained on live bureau data]";
         document.getElementById("ntc-res-action").textContent =
           `${res.recommended_action}${modelTag}${res.missing_documents.length ? ` Missing docs: ${res.missing_documents.join(", ")}.` : ""}`;
         trackEvent("ntc_assess", { risk: res.risk_classification });

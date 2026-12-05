@@ -531,11 +531,11 @@
 
           <!-- New-to-Credit (Case 2) Panel -->
           <div id="single-ntc-wrap" class="hidden">
-            <div class="card">
+            <div class="card" id="ntc-card">
               <div class="card-header">
                 <div>
-                  <h3>New-to-Credit Assessment <span class="muted-inline">(First-Time Applicant · Debt &amp; Document Intake)</span></h3>
-                  <span class="hint">For applicants without prior credit card history: upload income/debt documents or enter details to compute a conservative starter limit.</span>
+                  <h3>New-to-Credit Assessment <span class="muted-inline">(First-Time Applicant · Debt &amp; Document Intake)</span> <span class="pill amber" style="margin-left:6px; vertical-align:middle;">Synthetic Demo Model</span></h3>
+                  <span class="hint">For applicants without prior credit card history: upload income/debt documents or enter details to compute a conservative starter limit. <strong>Synthetic Demo Random Forest — for demonstration only, not trained on live bureau data.</strong></span>
                 </div>
                 <div class="drop-btns" style="margin-top:0;">
                   <button type="button" class="btn ghost small" id="ntc-sample-btn">Load Sample Payslip</button>
@@ -594,7 +594,7 @@
               </div>
               <div class="rec-box" style="margin-top:12px;">
                 <div class="rec-title">New-to-Credit Policy Recommendation</div>
-                <p id="ntc-res-action">Click <strong>Assess &amp; Set Starter Limit</strong> to evaluate this first-time applicant.</p>
+                <p id="ntc-res-action">Click <strong>Assess &amp; Set Starter Limit</strong> to evaluate this first-time applicant. <span class="muted-inline">(Synthetic Demo Random Forest — for demonstration only, not trained on live bureau data.)</span></p>
                 <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
                   <button type="button" class="btn outline small" id="ntc-send-missing-btn">Request Missing Docs Email</button>
                   <button type="button" class="btn gold small" id="ntc-send-approval-btn">Send Starter Limit Email</button>
@@ -886,7 +886,10 @@
         <section class="view" id="view-reports">
           <div class="card">
             <div class="card-header">
-              <h3>Cost Matrix (FN / FP Weights)</h3>
+              <div>
+                <h3>Cost Matrix (FN / FP Relative Weights)</h3>
+                <span class="hint">Dimensionless penalty weights per outcome (default FN:FP = 5:1). Optimal threshold &amp; total cost are computed in weighted cost units, not ₹.</span>
+              </div>
               <button class="btn gold small" id="apply-costs-btn">Recalculate</button>
             </div>
             <div class="cost-grid">
@@ -905,7 +908,7 @@
 
           <div class="grid-2-equal">
             <div class="card">
-              <div class="card-title-icon">Threshold vs. Total Cost</div>
+              <div class="card-title-icon">Threshold vs. Total Cost (Weighted Units)</div>
               <div class="chart-box"><canvas id="cost-chart"></canvas></div>
             </div>
             <div class="card">
