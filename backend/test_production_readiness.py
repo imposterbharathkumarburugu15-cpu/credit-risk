@@ -1118,7 +1118,7 @@ def test_regression_model_version_unified_threshold_and_annual_ocr():
     import config
     import routes
     assert config.MODEL_VERSION == "local_xgboost_v1.0"
-    assert config.DEFAULT_THRESHOLD == 0.08
+    assert config.DEFAULT_THRESHOLD == 0.32
     inc, debt = routes._extract_income_debt("Annual Income: Rs. 600,000\nExisting Monthly EMI: Rs. 5,000")
     assert inc == 50000.0
     assert debt == 5000.0

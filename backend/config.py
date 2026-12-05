@@ -55,12 +55,12 @@ MYSQL_SSL = os.getenv("MYSQL_SSL", "false").strip().lower() in ("1", "true", "ye
 KAGGLE_HANDLE = "manivardhangundoju/credit-default-risk-prediction-model-xgboost/scikitLearn/default/1"
 KAGGLE_MODEL_FILE = "xgboost.json"
 
-# Risk & Decision Thresholds (aligned with 1:10 FP:FN cost ratio; validation optimum = 0.08)
-DEFAULT_THRESHOLD = float(os.getenv("DEFAULT_THRESHOLD", "0.08"))
+# Risk & Decision Thresholds (aligned with 1:2.5 FP:FN cost ratio; F1 & cost optimum = 0.32)
+DEFAULT_THRESHOLD = float(os.getenv("DEFAULT_THRESHOLD", "0.32"))
 
-# Cost Matrix Assumptions (in USD)
+# Cost Matrix Assumptions (1:2.5 FP:FN ratio -> cost-optimal & F1-optimal threshold = 0.32)
 DEFAULT_FP_COST = float(os.getenv("FP_COST", "500.0"))
-DEFAULT_FN_COST = float(os.getenv("FN_COST", "5000.0"))
+DEFAULT_FN_COST = float(os.getenv("FN_COST", "1250.0"))
 DEFAULT_TP_COST = float(os.getenv("TP_COST", "0.0"))
 DEFAULT_TN_COST = float(os.getenv("TN_COST", "0.0"))
 
