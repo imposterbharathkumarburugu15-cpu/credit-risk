@@ -993,6 +993,7 @@ async function init() {
       try {
         const formEmail = (document.getElementById("in-EMAIL")?.value || "").trim();
         const emailToUse = rawObj.email || formEmail;
+        if (emailToUse && !rawObj.email) rawObj.email = emailToUse;
         const pred = await apiPost("/predict", rawObj);
         hideErrorBanner();
         const app = normalizeApplicant({

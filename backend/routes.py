@@ -198,6 +198,22 @@ def predict_endpoint(payload: Dict[str, Any]):
 
         # Persist to database if available
         database.save_prediction_record(response_payload)
+        cust_email = str(payload.get("email") or customer_data.get("email") or "").strip().lower()
+        if cust_email:
+            import secrets
+            database.save_application(
+                {
+                    "application_id": f"APP-{secrets.token_hex(3).upper()}",
+                    "customer_email": cust_email,
+                    "customer_name": str(payload.get("customer_name") or customer_data.get("customer_name") or "Scored Applicant"),
+                    "status": "UNDER_REVIEW" if dec_res["flagged"] else "SUBMITTED",
+                    "risk_classification": dec_res["risk_classification"],
+                    "flagged": dec_res["flagged"],
+                    "default_probability": prob,
+                    "missing_documents": [],
+                    "notes": f"Scored via Single/Quick Assessment ({config.MODEL_VERSION})",
+                }
+            )
         return response_payload
 
     except (ValueError, KeyError) as e:
