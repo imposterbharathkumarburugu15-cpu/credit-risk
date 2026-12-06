@@ -176,6 +176,7 @@ def test_item03_email_verification_non_blocking_and_single_use(monkeypatch, _res
     monkeypatch.setenv("EMAIL_USER", "")
     monkeypatch.setenv("EMAIL_APP_PASSWORD", "")
     monkeypatch.setenv("RESEND_API_KEY", "")
+    monkeypatch.setenv("BREVO_API_KEY", "")
 
     captured_verify_tokens = []
     orig_send = workflows.email_service.send_event_email
