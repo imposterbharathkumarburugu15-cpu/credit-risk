@@ -692,7 +692,24 @@ def ntc_assess(req: NTCAssessRequest):
     if not any(k in names_lower for k in ("bank", "statement")):
         missing_docs.append("6-Month Bank Statement")
 
+    import secrets
+    app_id = f"NTC-{secrets.token_hex(3).upper()}"
+    database.save_application(
+        {
+            "application_id": app_id,
+            "customer_email": (req.email or "").strip().lower(),
+            "customer_name": req.applicant_name or "New Applicant",
+            "status": "UNDER_REVIEW" if risk == "HIGH" else "SUBMITTED",
+            "risk_classification": risk,
+            "flagged": risk == "HIGH",
+            "default_probability": round(default_prob, 4),
+            "missing_documents": missing_docs,
+            "notes": f"NTC Random Forest Synthetic Demo (Starter limit: Rs {starter_limit})",
+        }
+    )
+
     return {
+        "application_id": app_id,
         "applicant_type": "NEW_TO_CREDIT",
         "applicant_name": req.applicant_name,
         "email": req.email,
