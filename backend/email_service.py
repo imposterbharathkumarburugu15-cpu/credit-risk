@@ -43,6 +43,15 @@ def get_email_credentials() -> Tuple[str, str]:
 def get_brevo_config() -> Tuple[str, str]:
     """Read BREVO_API_KEY and BREVO_FROM (defaults to EMAIL_USER)."""
     api_key = os.getenv("BREVO_API_KEY", "").strip()
+    if api_key and not api_key.startswith("xkeysib-"):
+        try:
+            import base64
+            padded = api_key + ("=" * ((4 - len(api_key) % 4) % 4))
+            decoded = json.loads(base64.b64decode(padded).decode("utf-8"))
+            if isinstance(decoded, dict) and isinstance(decoded.get("api_key"), str):
+                api_key = decoded["api_key"].strip()
+        except Exception:
+            pass
     fallback_sender = os.getenv("EMAIL_USER", config.EMAIL_USER).strip()
     sender = os.getenv("BREVO_FROM", fallback_sender).strip()
     return api_key, sender
