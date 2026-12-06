@@ -40,6 +40,14 @@ def get_email_credentials() -> Tuple[str, str]:
     return user, password
 
 
+def get_brevo_config() -> Tuple[str, str]:
+    """Read BREVO_API_KEY and BREVO_FROM (defaults to EMAIL_USER)."""
+    api_key = os.getenv("BREVO_API_KEY", "").strip()
+    fallback_sender = os.getenv("EMAIL_USER", config.EMAIL_USER).strip()
+    sender = os.getenv("BREVO_FROM", fallback_sender).strip()
+    return api_key, sender
+
+
 def get_resend_config() -> Tuple[str, str]:
     """Read RESEND_API_KEY and optional RESEND_FROM sender address."""
     api_key = os.getenv("RESEND_API_KEY", "").strip()
@@ -48,7 +56,13 @@ def get_resend_config() -> Tuple[str, str]:
 
 
 def validate_smtp_env() -> Tuple[bool, str]:
-    """Verify Resend HTTPS API or required SMTP environment variables are configured."""
+    """Verify Brevo/Resend HTTPS API or required SMTP environment variables are configured."""
+    brevo_key, brevo_from = get_brevo_config()
+    if brevo_key:
+        valid_sender, _ = validate_email_address(brevo_from)
+        if not valid_sender:
+            return False, "BREVO_FROM (or EMAIL_USER) must be a valid verified sender email."
+        return True, "Brevo HTTPS API configured."
     resend_key, _ = get_resend_config()
     if resend_key:
         return True, "Resend HTTPS API configured."
@@ -365,11 +379,35 @@ class EmailService:
                 "idempotency_key": idempotency_key,
             }
 
+        brevo_key, brevo_from = get_brevo_config()
         resend_key, resend_from = get_resend_config()
         from_name = os.getenv("EMAIL_FROM_NAME", config.EMAIL_FROM_NAME).strip() or "CreditRisk-X"
 
         try:
-            if resend_key:
+            if brevo_key:
+                payload = {
+                    "sender": {"name": from_name, "email": brevo_from},
+                    "to": [{"email": rcpt_or_err}],
+                    "subject": subject,
+                    "textContent": text_body,
+                }
+                if html_body:
+                    payload["htmlContent"] = html_body
+                req = urllib.request.Request(
+                    "https://api.brevo.com/v3/smtp/email",
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={
+                        "api-key": brevo_key,
+                        "Content-Type": "application/json",
+                        "Accept": "application/json",
+                        "User-Agent": "Abhaya-CreditRisk/1.0",
+                    },
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    if resp.status >= 400:
+                        raise RuntimeError(f"Brevo HTTP {resp.status}")
+            elif resend_key:
                 payload = {
                     "from": f"{from_name} <{resend_from}>",
                     "to": [rcpt_or_err],
@@ -419,13 +457,13 @@ class EmailService:
                 err_detail = str(body.get("message") or body.get("error") or "")[:180]
             except Exception:
                 err_detail = ""
-            logger.error("Resend HTTP %s for event=%s: %s", exc.code, event_type, err_detail)
+            logger.error("Email API HTTP %s for event=%s: %s", exc.code, event_type, err_detail)
             result = {
                 "success": False,
                 "status": "failed",
                 "event_type": event_type,
                 "recipient": rcpt_or_err,
-                "message": f"Resend HTTP {exc.code}" + (f": {err_detail}" if err_detail else ""),
+                "message": f"Email API HTTP {exc.code}" + (f": {err_detail}" if err_detail else ""),
                 "idempotency_key": idempotency_key,
             }
             self._record_email_log(result)
