@@ -40,3 +40,6 @@ wheels/
 backend/backups/
 *.json.gz
 *.sha256
+
+# Markdown files
+*.md

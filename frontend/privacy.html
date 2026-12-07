@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,6 +19,7 @@
       padding: 24px 20px 32px;
       gap: 20px;
     }
+
     .standalone-header {
       display: flex;
       align-items: center;
@@ -27,6 +29,7 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border-soft);
     }
+
     .standalone-brand {
       display: inline-flex;
       align-items: center;
@@ -34,12 +37,14 @@
       text-decoration: none;
       color: inherit;
     }
+
     .standalone-nav {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
+
     .standalone-nav a {
       color: var(--muted);
       text-decoration: none;
@@ -49,51 +54,61 @@
       border-radius: 8px;
       transition: color 0.15s ease, background 0.15s ease;
     }
+
     .standalone-nav a:hover,
     .standalone-nav a.active-link {
       color: var(--gold-1);
       background: rgba(212, 155, 40, 0.12);
     }
+
     .legal-hero {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
+
     .legal-hero h1 {
       font-size: clamp(22px, 4vw, 28px);
       font-weight: 700;
       color: var(--text);
     }
+
     .legal-meta {
       font-size: 12.5px;
       color: var(--muted);
     }
+
     .legal-content {
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
+
     .legal-section h2 {
       font-size: 16px;
       font-weight: 600;
       color: var(--gold-1);
       margin-bottom: 8px;
     }
+
     .legal-section p,
     .legal-section li {
       color: #d1d5db;
       line-height: 1.65;
       font-size: 13.5px;
     }
+
     .legal-section ul {
       margin: 8px 0 0 18px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .legal-section p + p {
+
+    .legal-section p+p {
       margin-top: 8px;
     }
+
     .standalone-footer {
       margin-top: auto;
       display: flex;
@@ -106,23 +121,30 @@
       font-size: 12.5px;
       color: var(--muted);
     }
-    .standalone-footer-links {
+
+    .-links {
       display: flex;
       gap: 16px;
       flex-wrap: wrap;
     }
+
     .standalone-footer a {
       color: var(--gold-1);
       text-decoration: none;
     }
+
     .standalone-footer a:hover {
       text-decoration: underline;
     }
+
     @media (max-width: 480px) {
-      .standalone-shell { padding: 16px 14px 24px; }
+      .standalone-shell {
+        padding: 16px 14px 24px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="standalone-shell">
     <header class="standalone-header">
@@ -131,16 +153,18 @@
           <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
             <defs>
               <linearGradient id="abhayaGoldPrivacy" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fde68a"/>
-                <stop offset="50%" stop-color="#f4cd68"/>
-                <stop offset="100%" stop-color="#b47b16"/>
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="50%" stop-color="#f4cd68" />
+                <stop offset="100%" stop-color="#b47b16" />
               </linearGradient>
             </defs>
-            <path d="M20 3L34 8.5V19.5C34 28.2 27.9 35.1 20 37.5C12.1 35.1 6 28.2 6 19.5V8.5L20 3Z" fill="rgba(244,205,104,0.1)" stroke="url(#abhayaGoldPrivacy)" stroke-width="2"/>
-            <rect x="12" y="21" width="3.5" height="7.5" rx="1.5" fill="url(#abhayaGoldPrivacy)"/>
-            <rect x="18.2" y="16.5" width="3.5" height="12" rx="1.5" fill="url(#abhayaGoldPrivacy)"/>
-            <rect x="24.5" y="12" width="3.5" height="16.5" rx="1.5" fill="url(#abhayaGoldPrivacy)"/>
-            <path d="M11.5 16L18 11.5L22.5 14L29 8.5" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 3L34 8.5V19.5C34 28.2 27.9 35.1 20 37.5C12.1 35.1 6 28.2 6 19.5V8.5L20 3Z"
+              fill="rgba(244,205,104,0.1)" stroke="url(#abhayaGoldPrivacy)" stroke-width="2" />
+            <rect x="12" y="21" width="3.5" height="7.5" rx="1.5" fill="url(#abhayaGoldPrivacy)" />
+            <rect x="18.2" y="16.5" width="3.5" height="12" rx="1.5" fill="url(#abhayaGoldPrivacy)" />
+            <rect x="24.5" y="12" width="3.5" height="16.5" rx="1.5" fill="url(#abhayaGoldPrivacy)" />
+            <path d="M11.5 16L18 11.5L22.5 14L29 8.5" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
           </svg>
         </span>
         <span>
@@ -159,47 +183,71 @@
       <section class="card legal-hero">
         <span class="pill muted" style="align-self:flex-start;">Legal &amp; Governance</span>
         <h1>Privacy Policy</h1>
-        <p class="legal-meta">Abhaya (CreditRisk-X) &middot; Effective for Portal Accounts, Risk Scoring &amp; Automated Notices</p>
+        <p class="legal-meta">Abhaya (CreditRisk-X) &middot; Effective for Portal Accounts, Risk Scoring &amp; Automated
+          Notices</p>
       </section>
 
       <section class="card legal-section">
         <h2>1. Information We Collect</h2>
-        <p>When you use the Abhaya Risk Intelligence Portal as a customer applicant or authorized risk analyst, we process only the information necessary to authenticate accounts, evaluate credit default risk, and deliver operational notifications:</p>
+        <p>When you use the Abhaya Risk Intelligence Portal as a customer applicant or authorized risk analyst, we
+          process only the information necessary to authenticate accounts, evaluate credit default risk, and deliver
+          operational notifications:</p>
         <ul>
-          <li><strong>Account &amp; Verification Data:</strong> Name, email address, hashed password credentials, email verification status, and onboarding completion state.</li>
-          <li><strong>Credit Assessment &amp; Application Data:</strong> Profile attributes, 6-month repayment/billing history, utilization ratios, and New-to-Credit income, existing debt/EMI, or uploaded document text submitted for scoring.</li>
-          <li><strong>Operational &amp; Security Telemetry:</strong> Sanitized UI usage events, error diagnostic reports (with passwords, tokens, and credentials stripped), and sliding-window request rate-limiting metadata.</li>
+          <li><strong>Account &amp; Verification Data:</strong> Name, email address, hashed password credentials, email
+            verification status, and onboarding completion state.</li>
+          <li><strong>Credit Assessment &amp; Application Data:</strong> Profile attributes, 6-month repayment/billing
+            history, utilization ratios, and New-to-Credit income, existing debt/EMI, or uploaded document text
+            submitted for scoring.</li>
+          <li><strong>Operational &amp; Security Telemetry:</strong> Sanitized UI usage events, error diagnostic reports
+            (with passwords, tokens, and credentials stripped), and sliding-window request rate-limiting metadata.</li>
         </ul>
       </section>
 
       <section class="card legal-section">
         <h2>2. How We Use Information &amp; ML Underwriting Transparency</h2>
-        <p>Data submitted to Abhaya is used strictly for credit risk evaluation, collections prioritization, and account lifecycle management:</p>
+        <p>Data submitted to Abhaya is used strictly for credit risk evaluation, collections prioritization, and account
+          lifecycle management:</p>
         <ul>
-          <li><strong>Cost-Sensitive Scoring &amp; Explainability:</strong> Inputs are transformed into engineered risk features and evaluated by our XGBoost default model with TreeSHAP factor explanations and configurable FN/FP cost matrices.</li>
-          <li><strong>Email Notifications:</strong> Verification codes, password-reset tokens, and application status updates are logged for idempotency. Applicant status emails intentionally omit raw sensitive financial figures.</li>
-          <li><strong>No Unrelated Resale:</strong> Abhaya does not sell personal or financial data to third-party data brokers or advertising networks.</li>
+          <li><strong>Cost-Sensitive Scoring &amp; Explainability:</strong> Inputs are transformed into engineered risk
+            features and evaluated by our XGBoost default model with TreeSHAP factor explanations and configurable FN/FP
+            cost matrices.</li>
+          <li><strong>Email Notifications:</strong> Verification codes, password-reset tokens, and application status
+            updates are logged for idempotency. Applicant status emails intentionally omit raw sensitive financial
+            figures.</li>
+          <li><strong>No Unrelated Resale:</strong> Abhaya does not sell personal or financial data to third-party data
+            brokers or advertising networks.</li>
         </ul>
       </section>
 
       <section class="card legal-section">
         <h2>3. Security, Row-Level Isolation &amp; Data Retention</h2>
         <ul>
-          <li><strong>Credential &amp; Token Protection:</strong> Passwords are stored using PBKDF2-HMAC-SHA256 hashing; verification and password-reset tokens are stored exclusively as SHA-256 hashes; active sessions use signed Bearer tokens supporting immediate revocation on logout.</li>
-          <li><strong>Row-Level Access Controls:</strong> Customer accounts can view only their own submitted applications, whereas authorized employee sessions are authenticated server-side for portfolio review.</li>
-          <li><strong>Backups &amp; Retention:</strong> Database backups are stored as gzip-compressed JSON snapshots with SHA-256 integrity checksums (excluding sensitive password hashes) according to configured retention limits and are purged when superseded. Note that local filesystem snapshots on ephemeral free-tier hosting reset on redeploy unless offloaded to persistent storage.</li>
+          <li><strong>Credential &amp; Token Protection:</strong> Passwords are stored using PBKDF2-HMAC-SHA256 hashing;
+            verification and password-reset tokens are stored exclusively as SHA-256 hashes; active sessions use signed
+            Bearer tokens supporting immediate revocation on logout.</li>
+          <li><strong>Row-Level Access Controls:</strong> Customer accounts can view only their own submitted
+            applications, whereas authorized employee sessions are authenticated server-side for portfolio review.</li>
+          <li><strong>Backups &amp; Retention:</strong> Database backups are stored as gzip-compressed JSON snapshots
+            with SHA-256 integrity checksums (excluding sensitive password hashes) according to configured retention
+            limits and are purged when superseded. Note that local filesystem snapshots on ephemeral free-tier hosting
+            reset on redeploy unless offloaded to persistent storage.</li>
         </ul>
       </section>
 
       <section class="card legal-section">
         <h2>4. Your Rights &amp; Account Deletion</h2>
-        <p>You may verify your email address, review your submitted applications, or permanently delete your account at any time from <strong>Settings &rarr; Danger Zone &rarr; Delete Account</strong>.</p>
-        <p>Confirmed account deletion removes your user record, invalidates active authentication tokens and verification/reset codes, and removes or anonymizes personal identifiers on associated application records.</p>
+        <p>You may verify your email address, review your submitted applications, or permanently delete your account at
+          any time from <strong>Settings &rarr; Danger Zone &rarr; Delete Account</strong>.</p>
+        <p>Confirmed account deletion removes your user record, invalidates active authentication tokens and
+          verification/reset codes, and removes or anonymizes personal identifiers on associated application records.
+        </p>
       </section>
 
       <section class="card legal-section">
         <h2>5. Policy Updates &amp; Contact</h2>
-        <p>We may update this Privacy Policy to reflect operational, regulatory, or security improvements. Continued use of the portal after updates constitutes acknowledgement of the revised policy. For privacy or data-deletion inquiries, contact your organization&apos;s Abhaya Risk Operations administrator.</p>
+        <p>We may update this Privacy Policy to reflect operational, regulatory, or security improvements. Continued use
+          of the portal after updates constitutes acknowledgement of the revised policy. For privacy or data-deletion
+          inquiries, contact your organization&apos;s Abhaya Risk Operations administrator.</p>
       </section>
     </main>
 
@@ -212,4 +260,5 @@
     </footer>
   </div>
 </body>
+
 </html>

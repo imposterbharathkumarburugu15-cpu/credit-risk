@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,6 +19,7 @@
       padding: 24px 20px 32px;
       gap: 20px;
     }
+
     .standalone-header {
       display: flex;
       align-items: center;
@@ -27,6 +29,7 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border-soft);
     }
+
     .standalone-brand {
       display: inline-flex;
       align-items: center;
@@ -34,12 +37,14 @@
       text-decoration: none;
       color: inherit;
     }
+
     .standalone-nav {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
+
     .standalone-nav a {
       color: var(--muted);
       text-decoration: none;
@@ -49,51 +54,61 @@
       border-radius: 8px;
       transition: color 0.15s ease, background 0.15s ease;
     }
+
     .standalone-nav a:hover,
     .standalone-nav a.active-link {
       color: var(--gold-1);
       background: rgba(212, 155, 40, 0.12);
     }
+
     .legal-hero {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
+
     .legal-hero h1 {
       font-size: clamp(22px, 4vw, 28px);
       font-weight: 700;
       color: var(--text);
     }
+
     .legal-meta {
       font-size: 12.5px;
       color: var(--muted);
     }
+
     .legal-content {
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
+
     .legal-section h2 {
       font-size: 16px;
       font-weight: 600;
       color: var(--gold-1);
       margin-bottom: 8px;
     }
+
     .legal-section p,
     .legal-section li {
       color: #d1d5db;
       line-height: 1.65;
       font-size: 13.5px;
     }
+
     .legal-section ul {
       margin: 8px 0 0 18px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .legal-section p + p {
+
+    .legal-section p+p {
       margin-top: 8px;
     }
+
     .standalone-footer {
       margin-top: auto;
       display: flex;
@@ -106,23 +121,30 @@
       font-size: 12.5px;
       color: var(--muted);
     }
-    .standalone-footer-links {
+
+    .-links {
       display: flex;
       gap: 16px;
       flex-wrap: wrap;
     }
+
     .standalone-footer a {
       color: var(--gold-1);
       text-decoration: none;
     }
+
     .standalone-footer a:hover {
       text-decoration: underline;
     }
+
     @media (max-width: 480px) {
-      .standalone-shell { padding: 16px 14px 24px; }
+      .standalone-shell {
+        padding: 16px 14px 24px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="standalone-shell">
     <header class="standalone-header">
@@ -131,16 +153,18 @@
           <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
             <defs>
               <linearGradient id="abhayaGoldTerms" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fde68a"/>
-                <stop offset="50%" stop-color="#f4cd68"/>
-                <stop offset="100%" stop-color="#b47b16"/>
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="50%" stop-color="#f4cd68" />
+                <stop offset="100%" stop-color="#b47b16" />
               </linearGradient>
             </defs>
-            <path d="M20 3L34 8.5V19.5C34 28.2 27.9 35.1 20 37.5C12.1 35.1 6 28.2 6 19.5V8.5L20 3Z" fill="rgba(244,205,104,0.1)" stroke="url(#abhayaGoldTerms)" stroke-width="2"/>
-            <rect x="12" y="21" width="3.5" height="7.5" rx="1.5" fill="url(#abhayaGoldTerms)"/>
-            <rect x="18.2" y="16.5" width="3.5" height="12" rx="1.5" fill="url(#abhayaGoldTerms)"/>
-            <rect x="24.5" y="12" width="3.5" height="16.5" rx="1.5" fill="url(#abhayaGoldTerms)"/>
-            <path d="M11.5 16L18 11.5L22.5 14L29 8.5" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 3L34 8.5V19.5C34 28.2 27.9 35.1 20 37.5C12.1 35.1 6 28.2 6 19.5V8.5L20 3Z"
+              fill="rgba(244,205,104,0.1)" stroke="url(#abhayaGoldTerms)" stroke-width="2" />
+            <rect x="12" y="21" width="3.5" height="7.5" rx="1.5" fill="url(#abhayaGoldTerms)" />
+            <rect x="18.2" y="16.5" width="3.5" height="12" rx="1.5" fill="url(#abhayaGoldTerms)" />
+            <rect x="24.5" y="12" width="3.5" height="16.5" rx="1.5" fill="url(#abhayaGoldTerms)" />
+            <path d="M11.5 16L18 11.5L22.5 14L29 8.5" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
           </svg>
         </span>
         <span>
@@ -159,45 +183,61 @@
       <section class="card legal-hero">
         <span class="pill muted" style="align-self:flex-start;">Terms &amp; Conditions</span>
         <h1>Terms of Service</h1>
-        <p class="legal-meta">Abhaya (CreditRisk-X) &middot; Platform Access, AI/ML Decision Support &amp; Account Rules</p>
+        <p class="legal-meta">Abhaya (CreditRisk-X) &middot; Platform Access, AI/ML Decision Support &amp; Account Rules
+        </p>
       </section>
 
       <section class="card legal-section">
         <h2>1. Scope &amp; Acceptance of Terms</h2>
-        <p>By accessing or using the Abhaya Risk Intelligence Portal, you agree to these Terms of Service and our <a href="/privacy.html" class="gold-text">Privacy Policy</a>. Abhaya provides credit default scoring, New-to-Credit evaluation, bulk CSV assessment, and workflow communication tools for authorized users and applicants.</p>
+        <p>By accessing or using the Abhaya Risk Intelligence Portal, you agree to these Terms of Service and our <a
+            href="/privacy.html" class="gold-text">Privacy Policy</a>. Abhaya provides credit default scoring,
+          New-to-Credit evaluation, bulk CSV assessment, and workflow communication tools for authorized users and
+          applicants.</p>
       </section>
 
       <section class="card legal-section">
         <h2>2. AI / ML Decision-Support Disclaimer</h2>
-        <p>Credit scores, default probabilities, TreeSHAP feature attributions, cost-matrix thresholds, and starter credit limit suggestions generated by Abhaya are <strong>statistical decision-support outputs</strong>.</p>
+        <p>Credit scores, default probabilities, TreeSHAP feature attributions, cost-matrix thresholds, and starter
+          credit limit suggestions generated by Abhaya are <strong>statistical decision-support outputs</strong>.</p>
         <ul>
-          <li>Model predictions depend on the accuracy and completeness of provided historical billing, payment, and income inputs.</li>
-          <li>Outputs do not constitute binding financial, legal, or underwriting commitments and should be reviewed alongside institutional credit policies and regulatory requirements.</li>
+          <li>Model predictions depend on the accuracy and completeness of provided historical billing, payment, and
+            income inputs.</li>
+          <li>Outputs do not constitute binding financial, legal, or underwriting commitments and should be reviewed
+            alongside institutional credit policies and regulatory requirements.</li>
         </ul>
       </section>
 
       <section class="card legal-section">
         <h2>3. Account Security &amp; Acceptable Use</h2>
         <ul>
-          <li>You are responsible for safeguarding your login password, verification codes, and active browser sessions.</li>
-          <li>Employee-level portfolio tools and automated email dispatch are restricted to properly authenticated employee sessions.</li>
-          <li>You must not attempt to bypass rate limits, probe unauthorized user records, upload malicious payloads, or misuse automated notification endpoints.</li>
+          <li>You are responsible for safeguarding your login password, verification codes, and active browser sessions.
+          </li>
+          <li>Employee-level portfolio tools and automated email dispatch are restricted to properly authenticated
+            employee sessions.</li>
+          <li>You must not attempt to bypass rate limits, probe unauthorized user records, upload malicious payloads, or
+            misuse automated notification endpoints.</li>
         </ul>
       </section>
 
       <section class="card legal-section">
         <h2>4. Data Accuracy &amp; Submissions</h2>
-        <p>Users and risk operators warrant that CSV batches, applicant profiles, and supporting financial documents submitted to the portal are lawful, accurate to the best of their knowledge, and authorized for credit risk evaluation.</p>
+        <p>Users and risk operators warrant that CSV batches, applicant profiles, and supporting financial documents
+          submitted to the portal are lawful, accurate to the best of their knowledge, and authorized for credit risk
+          evaluation.</p>
       </section>
 
       <section class="card legal-section">
         <h2>5. Termination &amp; Account Deletion</h2>
-        <p>We may suspend or restrict access in the event of security abuse, rate-limit violations, or unauthorized access attempts. Customers may permanently delete their account at any time via <strong>Settings &rarr; Delete Account</strong>, which revokes active sessions and removes or anonymizes personal account data.</p>
+        <p>We may suspend or restrict access in the event of security abuse, rate-limit violations, or unauthorized
+          access attempts. Customers may permanently delete their account at any time via <strong>Settings &rarr; Delete
+            Account</strong>, which revokes active sessions and removes or anonymizes personal account data.</p>
       </section>
 
       <section class="card legal-section">
         <h2>6. Limitation of Liability &amp; Changes</h2>
-        <p>To the maximum extent permitted by applicable law, the Abhaya portal is provided on an &ldquo;as-is&rdquo; and &ldquo;as-available&rdquo; basis without warranties of uninterrupted availability. We may revise these Terms periodically; continued use after updates signifies acceptance of the revised Terms.</p>
+        <p>To the maximum extent permitted by applicable law, the Abhaya portal is provided on an &ldquo;as-is&rdquo;
+          and &ldquo;as-available&rdquo; basis without warranties of uninterrupted availability. We may revise these
+          Terms periodically; continued use after updates signifies acceptance of the revised Terms.</p>
       </section>
     </main>
 
@@ -210,4 +250,5 @@
     </footer>
   </div>
 </body>
+
 </html>

@@ -667,7 +667,7 @@ def ntc_assess(req: NTCAssessRequest):
             income = ext_inc
         if debt is None:
             debt = ext_debt
-
+#ntc logic 
     if income is None or income <= 0:
         raise HTTPException(status_code=400, detail="Monthly income was not entered (or could not be extracted).")
     if debt is None:

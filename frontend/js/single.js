@@ -1,5 +1,5 @@
 // ---------- Single Applicant Assessment ----------
-function renderSingleEmptyState() {
+function renderSingleEmptyState() {//empty applicant dashboard 
   state.currentSingleApp = null;
   setGauge("single-gauge-arc", "single-score", 300, "single-gauge-dot");
   const scoreEl = document.getElementById("single-score");
@@ -225,7 +225,7 @@ function renderSingleApplicant(app, reasons = []) {
   let payLabel = "Recommended Tenure";
   let payValue = "60 Months";
   let limitNote = "Strong credit score — eligible for full limit or expansion.";
-
+// caluclation of credit limit decreases 
   if (app.risk_classification === "HIGH" || app.score < 560) {
     recLimit = Math.round(currentLimit * 0.5);
     const reducedEmi = app.due_amount > 0 ? Math.max(1000, Math.round(app.due_amount / 6)) : 0;
@@ -541,7 +541,7 @@ function readRaw23FromForm() {
   return raw;
 }
 
-function expandQuickRowIfNeeded(rec) {
+function expandQuickRowIfNeeded(rec) {// 8 to 23 
   if (rec.utilization_latest === undefined || rec.PAY_0 !== undefined) return rec;
   const limit = Number(rec.LIMIT_BAL || 0);
   if (!(limit > 0)) return rec;
